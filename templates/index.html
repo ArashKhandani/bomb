@@ -1,0 +1,102 @@
+<!-- @format -->
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>bombardeman</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/retro.css') }}" />
+  </head>
+  <body>
+    <div class="scanline"></div>
+    <div class="container">
+      <header class="glitch" data-text="bombardeman">bombardeman</header>
+      <div class="subtitle">// EDITION v2.1.1 //</div>
+
+      <div class="card neon-box">
+        <div class="card-title">[ SYSTEM CONFIG ]</div>
+        <form id="attackForm">
+          <div class="input-group">
+            <label for="targets">☢ TARGET NUMBERS (; separator)</label>
+            <input
+              type="text"
+              id="targets"
+              placeholder="09123456789;09331234567"
+              required />
+          </div>
+          <div class="row">
+            <div class="col">
+              <label for="threads">⚙ THREADS</label>
+              <input type="number" id="threads" value="5" min="1" />
+            </div>
+            <div class="col">
+              <label for="rounds">🔄 ROUNDS (max 20)</label>
+              <input type="number" id="rounds" value="10" min="1" max="20" />
+            </div>
+            <div class="col">
+              <label for="delay">⏱ DELAY (sec)</label>
+              <input
+                type="number"
+                step="0.1"
+                id="delay"
+                value="1.0"
+                min="0.1" />
+            </div>
+          </div>
+          <button type="submit" class="btn-neon" id="startBtn">
+            ▶ LAUNCH ATTACK
+          </button>
+        </form>
+        <button class="btn-neon secondary" id="continueBtn">
+          ⟳ RESUME SESSION
+        </button>
+      </div>
+
+      <div class="card neon-box" id="statusCard" style="display: none">
+        <div class="card-title">[ STATUS LOG ]</div>
+        <div id="attackStatus">
+          <p>
+            <span class="label">ATTACK ID:</span>
+            <span id="attackId" class="value">-</span>
+          </p>
+          <p>
+            <span class="label">STATUS:</span>
+            <span id="statusText" class="badge-running">● RUNNING</span>
+          </p>
+          <div class="progress-container">
+            <div id="progressBar" class="progress-bar-retro" style="width: 0%">
+              0%
+            </div>
+          </div>
+          <ul class="stats">
+            <li>
+              <span class="label">ROUND</span>
+              <span id="currentRound" class="value">0</span>
+            </li>
+            <li>
+              <span class="label">SUCCESS</span>
+              <span id="successCount" class="value success">0</span>
+            </li>
+            <li>
+              <span class="label">FAILED</span>
+              <span id="failedCount" class="value failed">0</span>
+            </li>
+            <li>
+              <span class="label">TOTAL SENT</span>
+              <span id="totalSent" class="value">0</span>
+            </li>
+          </ul>
+        </div>
+        <button class="btn-neon danger" id="stopBtn">⏹ ABORT MISSION</button>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
