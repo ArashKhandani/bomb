@@ -3,6 +3,45 @@
 let currentAttackId = null;
 let eventSource = null;
 
+// ===== کنترل دکمه‌های + و - =====
+document.querySelectorAll(".number-input-wrapper").forEach((wrapper) => {
+  const input = wrapper.querySelector('input[type="number"]');
+  const up = wrapper.querySelector(".spin-btn.up");
+  const down = wrapper.querySelector(".spin-btn.down");
+
+  function updateValue(delta) {
+    if (!input) return;
+    let val = parseFloat(input.value) || 0;
+    const step = parseFloat(input.step) || 1;
+    const min = input.min !== "" ? parseFloat(input.min) : -Infinity;
+    const max = input.max !== "" ? parseFloat(input.max) : Infinity;
+    let newVal = val + delta * step;
+    // گرد کردن به تعداد رقم اعشار step
+    const decimalPlaces = (step.toString().split(".")[1] || "").length;
+    newVal = parseFloat(newVal.toFixed(decimalPlaces));
+    newVal = Math.min(Math.max(newVal, min), max);
+    input.value = newVal;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  if (up) {
+    up.addEventListener("click", (e) => {
+      e.preventDefault();
+      updateValue(1);
+    });
+  }
+  if (down) {
+    down.addEventListener("click", (e) => {
+      e.preventDefault();
+      updateValue(-1);
+    });
+  }
+
+  // جلوگیری از تغییر مقدار با اسکرول ماوس (اختیاری)
+  input.addEventListener("wheel", (e) => e.preventDefault());
+});
+
+// ===== شروع حمله =====
 document
   .getElementById("attackForm")
   .addEventListener("submit", async function (e) {
